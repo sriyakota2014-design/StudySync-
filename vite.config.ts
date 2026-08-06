@@ -12,4 +12,10 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Hard-pin the deploy target to Vercel. Left to auto-detection, this wrapper
+  // defaults to the Cloudflare preset (see comment above), which produces a
+  // Worker bundle Vercel can't run — that's what was causing the 404s.
+  nitro: {
+    preset: "vercel",
+  },
 });
