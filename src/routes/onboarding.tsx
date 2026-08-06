@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { FormEvent, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,6 +18,7 @@ import {
 import { Decorations } from "@/components/Decorations";
 import { Mochi } from "@/components/Mochi";
 import { themePacks, tutors } from "@/lib/mock-data";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/onboarding")({
   head: () => ({
@@ -40,6 +41,7 @@ const STEPS = [
   "Grade level",
   "Curriculum",
   "AI tutor",
+  "Account",
 ] as const;
 
 const GRADES = ["6th", "7th", "8th", "9th", "10th", "11th", "12th"];
@@ -47,6 +49,7 @@ const GENERAL_CURRICULA = ["Common Core", "State Standards", "IB", "AP", "Honors
 const MATH_CURRICULA = ["Saxon Math", "enVision Mathematics", "Other"];
 
 function Onboarding() {
+  const router = useRouter();
   const [step, setStep] = useState(0);
   const [mode, setMode] = useState<"light" | "dark" | "system">("system");
   const [theme, setTheme] = useState("pastel");
@@ -55,6 +58,11 @@ function Onboarding() {
   const [general, setGeneral] = useState("Common Core");
   const [math, setMath] = useState("enVision Mathematics");
   const [tutor, setTutor] = useState("coach");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const last = step === STEPS.length - 1;
 
@@ -252,27 +260,89 @@ function Onboarding() {
               ))}
             </div>
           )}
+
+          {step === 8 && (
+            <div className="mt-5 space-y-4">
+              <div>
+                <label htmlFor="signup-email" className="mb-1.5 block text-xs font-bold">Email</label>
+                <input
+                  id="signup-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@school.edu"
+                  className="w-full rounded-2xl border border-border/70 bg-background/70 px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </div>
+              <div>
+                <label htmlFor="signup-password" className="mb-1.5 block text-xs font-bold">Password</label>
+                <input
+                  id="signup-password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Create a password"
+                  className="w-full rounded-2xl border border-border/70 bg-background/70 px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </div>
+              <div>
+                <label htmlFor="signup-confirm-password" className="mb-1.5 block text-xs font-bold">Confirm password</label>
+                <input
+                  id="signup-confirm-password"
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm password"
+                  className="w-full rounded-2xl border border-border/70 bg-background/70 px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </div>
+              {error ? <p className="text-sm font-semibold text-destructive">{error}</p> : null}
+            </div>
+          )}
         </section>
 
         <div className="mt-6 flex items-center justify-between gap-3">
           <button
             onClick={() => setStep((s) => Math.max(0, s - 1))}
-            disabled={step === 0}
+            disabled={step === 0 || loading}
             className="inline-flex items-center gap-2 rounded-2xl bg-card/70 px-5 py-3 text-sm font-bold disabled:opacity-40"
           >
             <ArrowLeft size={15} aria-hidden /> Back
           </button>
 
           {last ? (
-            <Link
-              to="/dashboard"
-              className="btn-glow inline-flex items-center gap-2 rounded-2xl gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground"
+            <button
+              onClick={async () => {
+                setError(null);
+                if (!email || !password || !confirmPassword) {
+                  setError("Please provide email and matching passwords.");
+                  return;
+                }
+                if (password !== confirmPassword) {
+                  setError("Passwords do not match.");
+                  return;
+                }
+                setLoading(true);
+                const { error: signUpError } = await supabase.auth.signUp({
+                  email,
+                  password,
+                });
+                setLoading(false);
+                if (signUpError) {
+                  setError(signUpError.message);
+                  return;
+                }
+                router.navigate({ to: "/dashboard" });
+              }}
+              disabled={loading}
+              className="btn-glow inline-flex items-center gap-2 rounded-2xl gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50"
             >
-              <BookOpen size={15} aria-hidden /> Start studying
-            </Link>
+              {loading ? "Creating account…" : "Start studying"} <ArrowRight size={15} aria-hidden />
+            </button>
           ) : (
             <button
               onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
+              disabled={loading}
               className="btn-glow inline-flex items-center gap-2 rounded-2xl gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground"
             >
               Continue <ArrowRight size={15} aria-hidden />

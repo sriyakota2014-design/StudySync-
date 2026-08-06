@@ -1,8 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { FormEvent, useState } from "react";
 import { ArrowRight, KeyRound, Lock, Mail, Sparkles } from "lucide-react";
 import { Decorations } from "@/components/Decorations";
 import { Mochi } from "@/components/Mochi";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -17,7 +18,43 @@ export const Route = createFileRoute("/login")({
 });
 
 function LoginPage() {
+  const router = useRouter();
   const [mode, setMode] = useState<"login" | "reset">("login");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError(null);
+    setMessage(null);
+    setLoading(true);
+
+    if (mode === "login") {
+      const { error: authError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      setLoading(false);
+      if (authError) {
+        setError(authError.message);
+        return;
+      }
+      router.navigate({ to: "/dashboard" });
+    } else {
+      const { error: authError } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/login`,
+      });
+      setLoading(false);
+      if (authError) {
+        setError(authError.message);
+        return;
+      }
+      setMessage("Password reset link sent. Check your email.");
+    }
+  };
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-5 py-12">
@@ -43,7 +80,7 @@ function LoginPage() {
             : "We'll email you a secure link to choose a new password."}
         </p>
 
-        <form className="mt-6 space-y-3" onSubmit={(e) => e.preventDefault()}>
+        <form className="mt-6 space-y-3" onSubmit={handleSubmit}>
           <div>
             <label htmlFor="email" className="mb-1.5 block text-xs font-bold">Email</label>
             <div className="flex items-center gap-2 rounded-2xl border border-border/70 bg-card/80 px-3">
@@ -53,6 +90,8 @@ function LoginPage() {
                 type="email"
                 required
                 maxLength={255}
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@school.edu"
                 className="w-full bg-transparent py-3 text-sm outline-none"
               />
@@ -69,6 +108,8 @@ function LoginPage() {
                   type="password"
                   required
                   maxLength={72}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
                   placeholder="••••••••"
                   className="w-full bg-transparent py-3 text-sm outline-none"
                 />
@@ -76,11 +117,19 @@ function LoginPage() {
             </div>
           )}
 
+          {error ? (
+            <p className="text-sm font-semibold text-destructive">{error}</p>
+          ) : null}
+          {message ? (
+            <p className="text-sm font-semibold text-success-foreground">{message}</p>
+          ) : null}
+
           <button
             type="submit"
-            className="btn-glow mt-2 inline-flex w-full items-center justify-center gap-2 rounded-2xl gradient-primary px-5 py-3.5 text-sm font-bold text-primary-foreground"
+            disabled={loading}
+            className="btn-glow mt-2 inline-flex w-full items-center justify-center gap-2 rounded-2xl gradient-primary px-5 py-3.5 text-sm font-bold text-primary-foreground disabled:opacity-50"
           >
-            {mode === "login" ? "Log In" : "Send reset link"} <ArrowRight size={15} aria-hidden />
+            {mode === "login" ? (loading ? "Signing in…" : "Log In") : loading ? "Sending…" : "Send reset link"} <ArrowRight size={15} aria-hidden />
           </button>
         </form>
 
