@@ -14,7 +14,7 @@ export function PhoneMockup() {
           <div className="space-y-3 px-4 pt-4 pb-3">
             <div>
               <p className="text-xs text-muted-foreground">Good morning</p>
-              <p className="font-display text-lg font-semibold">Hi, Ava</p>
+              <p className="font-display text-lg font-semibold">Hi there</p>
             </div>
 
             <div className="glass rounded-2xl p-3">

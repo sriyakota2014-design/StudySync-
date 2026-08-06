@@ -22,7 +22,7 @@ export const subjectTone: Record<Subject, string> = {
 };
 
 export const student = {
-  name: "Ava",
+  name: "Student",
   gradeLevel: "8th Grade",
   curriculum: "Common Core · enVision Mathematics",
   tutor: "Encouraging Coach",

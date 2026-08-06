@@ -20,7 +20,7 @@ export const Route = createFileRoute("/tutor")({
 type Msg = { from: "mochi" | "me"; text: string };
 
 const SEED: Msg[] = [
-  { from: "mochi", text: "Hi Ava! Let's look at problem 4 together. What do you already know about slope?" },
+  { from: "mochi", text: "Hi there! Let's look at problem 4 together. What do you already know about slope?" },
   { from: "me", text: "It's rise over run I think?" },
   { from: "mochi", text: "Exactly right — nice work. So if the line goes up 3 and right 1, what would rise over run give you? Try it before I say anything." },
 ];
