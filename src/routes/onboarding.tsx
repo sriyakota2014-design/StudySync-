@@ -326,6 +326,10 @@ function Onboarding() {
             <button
               onClick={async () => {
                 setError(null);
+                if (!name) {
+                  setError("Please enter your full name.");
+                  return;
+                }
                 if (!email || !password || !confirmPassword) {
                   setError("Please provide email and matching passwords.");
                   return;
@@ -342,6 +346,7 @@ function Onboarding() {
                     options: {
                       data: {
                         full_name: name,
+                        name,
                       },
                     },
                   });
