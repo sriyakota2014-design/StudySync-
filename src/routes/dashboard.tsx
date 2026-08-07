@@ -80,6 +80,7 @@ function Dashboard() {
         if (!mounted || !user) return;
         const metadata = (user.user_metadata ?? {}) as Record<string, unknown>;
         const rawName =
+          (typeof metadata.display_name === "string" && metadata.display_name.trim()) ||
           (typeof metadata.full_name === "string" && metadata.full_name.trim()) ||
           (typeof metadata.name === "string" && metadata.name.trim()) ||
           (typeof user.email === "string" && user.email.split("@")[0]);

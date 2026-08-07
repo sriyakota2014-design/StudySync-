@@ -346,6 +346,7 @@ function Onboarding() {
                     options: {
                       data: {
                         full_name: name,
+                        display_name: name,
                         name,
                       },
                     },
