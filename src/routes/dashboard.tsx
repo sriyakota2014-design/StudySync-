@@ -78,7 +78,12 @@ function Dashboard() {
         const { data } = await supabase.auth.getUser();
         const user = data?.user;
         if (!mounted || !user) return;
-        const name = (user.user_metadata as any)?.full_name || (user.user_metadata as any)?.name || "Student";
+        const metadata = (user.user_metadata ?? {}) as Record<string, unknown>;
+        const rawName =
+          (typeof metadata.full_name === "string" && metadata.full_name.trim()) ||
+          (typeof metadata.name === "string" && metadata.name.trim()) ||
+          (typeof user.email === "string" && user.email.split("@")[0]);
+        const name = rawName?.trim() || "Student";
         setStudent((s) => ({ ...s, name }));
       } catch {
         // Ignore and keep mock student data
