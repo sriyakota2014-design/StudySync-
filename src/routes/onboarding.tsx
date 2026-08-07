@@ -58,6 +58,7 @@ function Onboarding() {
   const [general, setGeneral] = useState("Common Core");
   const [math, setMath] = useState("enVision Mathematics");
   const [tutor, setTutor] = useState("coach");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -264,6 +265,17 @@ function Onboarding() {
           {step === 8 && (
             <div className="mt-5 space-y-4">
               <div>
+                <label htmlFor="signup-name" className="mb-1.5 block text-xs font-bold">Full name</label>
+                <input
+                  id="signup-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Jane Doe"
+                  className="w-full rounded-2xl border border-border/70 bg-background/70 px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </div>
+              <div>
                 <label htmlFor="signup-email" className="mb-1.5 block text-xs font-bold">Email</label>
                 <input
                   id="signup-email"
@@ -324,7 +336,15 @@ function Onboarding() {
                 }
                 setLoading(true);
                 try {
-                  const result = await supabase.auth.signUp({ email, password });
+                  const result = await supabase.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                      data: {
+                        full_name: name,
+                      },
+                    },
+                  });
                   setLoading(false);
                   if (result.error) {
                     setError(result.error.message || "Signup failed");
