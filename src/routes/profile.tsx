@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Award,
   Flame,
@@ -25,7 +25,6 @@ import {
   subjectTone,
   themePacks,
 } from "@/lib/mock-data";
-import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/profile")({

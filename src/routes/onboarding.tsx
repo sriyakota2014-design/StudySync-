@@ -323,16 +323,29 @@ function Onboarding() {
                   return;
                 }
                 setLoading(true);
-                const { error: signUpError } = await supabase.auth.signUp({
-                  email,
-                  password,
-                });
-                setLoading(false);
-                if (signUpError) {
-                  setError(signUpError.message);
-                  return;
+                try {
+                  const result = await supabase.auth.signUp({ email, password });
+                  setLoading(false);
+                  if (result.error) {
+                    setError(result.error.message || "Signup failed");
+                    return;
+                  }
+                  // If signup returned a user or session, navigate; otherwise inform user
+                  if (result.data?.user || result.data?.session) {
+                    router.navigate({ to: "/dashboard" });
+                    return;
+                  }
+                  setError(
+                    "Signup initiated. Check your email to complete verification, or check server logs if this keeps failing."
+                  );
+                } catch (err: any) {
+                  setLoading(false);
+                  // If Supabase client couldn't be created (missing env), surface a clear message
+                  const msg = err?.message || String(err);
+                  setError(
+                    `Could not contact auth service: ${msg}. Ensure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are set.`
+                  );
                 }
-                router.navigate({ to: "/dashboard" });
               }}
               disabled={loading}
               className="btn-glow inline-flex items-center gap-2 rounded-2xl gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50"
