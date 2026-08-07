@@ -21,10 +21,12 @@ import {
   achievements,
   grades,
   seasonalChallenge,
-  student,
+  student as mockStudent,
   subjectTone,
   themePacks,
 } from "@/lib/mock-data";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
@@ -53,6 +55,26 @@ function ProfilePage() {
   const [theme, setTheme] = useState("pastel");
   const [mode, setMode] = useState<"light" | "dark" | "system">("system");
   const [confetti, setConfetti] = useState(0);
+
+  const [student, setStudent] = useState(() => mockStudent);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const { data } = await supabase.auth.getUser();
+        const user = data?.user;
+        if (!mounted || !user) return;
+        const name = (user.user_metadata as any)?.full_name || user.email?.split("@")[0] || "Student";
+        setStudent((s) => ({ ...s, name }));
+      } catch (e) {
+        // ignore — fallback to mock data
+      }
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   return (
     <AppShell title={`${student.name}'s Profile`} subtitle={`${student.gradeLevel} · ${student.xp.toLocaleString()} XP`}>
