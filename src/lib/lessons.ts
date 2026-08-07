@@ -63,7 +63,72 @@ export const lessons: Lesson[] = [
       { front: "Slope of a vertical line", back: "Undefined (divide by zero)" },
     ],
   }),
-  // ... other lessons omitted for brevity in this commit; use lovable bundle to add more
+  L({
+    id: "math-percent-change",
+    subject: "Math",
+    title: "Percent change",
+    minutes: 5,
+    goal: "Compute percent increase and decrease from values.",
+    steps: [
+      { heading: "Understanding percent change", body: "Percent change compares the difference to the original amount. Positive means increase, negative means decrease." },
+      { heading: "Formula", body: "Percent change = (new − original) ÷ original × 100%. Always divide by the original value." },
+      { heading: "Example", body: "Original 50, new 75: change = 25, percent = 25 ÷ 50 × 100% = 50%." },
+    ],
+    check: {
+      prompt: "A shirt was $40 and is now $30. What's the percent change?",
+      options: ["25% decrease", "33.3% decrease", "10% decrease", "20% decrease"],
+      answer: 0,
+      explain: "Change = −10. Percent = −10 ÷ 40 = −0.25 → 25% decrease.",
+    },
+    cards: [
+      { front: "Percent change formula", back: "(new − original) ÷ original × 100%" },
+      { front: "Decrease vs increase", back: "Negative percent = decrease, positive = increase" },
+    ],
+  }),
+  L({
+    id: "science-photosynthesis",
+    subject: "Science",
+    title: "Photosynthesis basics",
+    minutes: 6,
+    goal: "Describe the inputs and outputs of photosynthesis.",
+    steps: [
+      { heading: "What is photosynthesis?", body: "Plants convert light energy into chemical energy, making sugars from carbon dioxide and water." },
+      { heading: "Main ingredients", body: "Inputs: sunlight, carbon dioxide, water. Outputs: glucose (sugar) and oxygen." },
+      { heading: "Where it happens", body: "Photosynthesis occurs in chloroplasts, using chlorophyll to capture light." },
+    ],
+    check: {
+      prompt: "Which of these is an output of photosynthesis?",
+      options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Water vapor"],
+      answer: 0,
+      explain: "Photosynthesis releases oxygen as a byproduct while consuming CO₂ and water." ,
+    },
+    cards: [
+      { front: "Inputs of photosynthesis", back: "Sunlight, CO₂, H₂O" },
+      { front: "Photosynthesis output", back: "Glucose + O₂" },
+    ],
+  }),
+  L({
+    id: "english-subject-verb",
+    subject: "English",
+    title: "Subject-verb agreement",
+    minutes: 4,
+    goal: "Match singular/plural subjects with correct verbs.",
+    steps: [
+      { heading: "Singular subjects", body: "Use singular verbs with singular subjects: 'She walks' not 'She walk'." },
+      { heading: "Plural subjects", body: "Use plural verbs with plural subjects: 'They walk' not 'They walks'." },
+      { heading: "Tricky cases", body: "Ignore intervening phrases: 'The list of items is/are' → use 'is' because the subject is 'list'." },
+    ],
+    check: {
+      prompt: "Which is correct?",
+      options: ["The team are winning.", "The team is winning.", "The team am winning.", "The team be winning."],
+      answer: 1,
+      explain: "'Team' is a collective noun treated here as singular, so 'is' is correct." ,
+    },
+    cards: [
+      { front: "Singular verb", back: "Add -s for present simple he/she/it" },
+      { front: "Plural verb", back: "Base form for plural subjects" },
+    ],
+  }),
 ];
 
 export function lessonsFor(subject: Subject) {

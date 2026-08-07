@@ -18,6 +18,9 @@ import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as ParentsRouteImport } from './routes/parents'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as TutorRouteImport } from './routes/tutor'
+import { Route as FlashcardsRouteImport } from './routes/flashcards'
+import { Route as GamesRouteImport } from './routes/games'
+import { Route as ShopRouteImport } from './routes/shop'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +67,21 @@ const TutorRoute = TutorRouteImport.update({
   path: '/tutor',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FlashcardsRoute = FlashcardsRouteImport.update({
+  id: '/flashcards',
+  path: '/flashcards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +93,9 @@ export interface FileRoutesByFullPath {
   '/parents': typeof ParentsRoute
   '/profile': typeof ProfileRoute
   '/tutor': typeof TutorRoute
+  '/flashcards': typeof FlashcardsRoute
+  '/games': typeof GamesRoute
+  '/shop': typeof ShopRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +107,9 @@ export interface FileRoutesByTo {
   '/parents': typeof ParentsRoute
   '/profile': typeof ProfileRoute
   '/tutor': typeof TutorRoute
+  '/flashcards': typeof FlashcardsRoute
+  '/games': typeof GamesRoute
+  '/shop': typeof ShopRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +122,9 @@ export interface FileRoutesById {
   '/parents': typeof ParentsRoute
   '/profile': typeof ProfileRoute
   '/tutor': typeof TutorRoute
+  '/flashcards': typeof FlashcardsRoute
+  '/games': typeof GamesRoute
+  '/shop': typeof ShopRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +138,9 @@ export interface FileRouteTypes {
     | '/parents'
     | '/profile'
     | '/tutor'
+    | '/flashcards'
+    | '/games'
+    | '/shop'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +152,9 @@ export interface FileRouteTypes {
     | '/parents'
     | '/profile'
     | '/tutor'
+    | '/flashcards'
+    | '/games'
+    | '/shop'
   id:
     | '__root__'
     | '/'
@@ -133,6 +166,9 @@ export interface FileRouteTypes {
     | '/parents'
     | '/profile'
     | '/tutor'
+    | '/flashcards'
+    | '/games'
+    | '/shop'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +181,9 @@ export interface RootRouteChildren {
   ParentsRoute: typeof ParentsRoute
   ProfileRoute: typeof ProfileRoute
   TutorRoute: typeof TutorRoute
+  FlashcardsRoute: typeof FlashcardsRoute
+  GamesRoute: typeof GamesRoute
+  ShopRoute: typeof ShopRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +251,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/flashcards': {
+      id: '/flashcards'
+      path: '/flashcards'
+      fullPath: '/flashcards'
+      preLoaderRoute: typeof FlashcardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +285,9 @@ const rootRouteChildren: RootRouteChildren = {
   ParentsRoute: ParentsRoute,
   ProfileRoute: ProfileRoute,
   TutorRoute: TutorRoute,
+  FlashcardsRoute: FlashcardsRoute,
+  GamesRoute: GamesRoute,
+  ShopRoute: ShopRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

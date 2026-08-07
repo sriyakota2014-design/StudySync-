@@ -2,7 +2,11 @@ import { Link } from "@tanstack/react-router";
 import {
   BookOpen,
   CalendarDays,
+  Coins,
+  Gamepad2,
   Home,
+  Layers,
+  ShoppingBag,
   Sparkles,
   User,
   type LucideIcon,
@@ -10,13 +14,27 @@ import {
 import type { ReactNode } from "react";
 import { Decorations } from "@/components/Decorations";
 import { Mochi } from "@/components/Mochi";
+import { useStudent, levelFromXp } from "@/lib/student-store";
 
-const NAV: { to: string; label: string; Icon: LucideIcon }[] = [
+type NavItem = { to: string; label: string; Icon: LucideIcon };
+
+const NAV: NavItem[] = [
   { to: "/dashboard", label: "Home", Icon: Home },
   { to: "/calendar", label: "Calendar", Icon: CalendarDays },
   { to: "/learn", label: "Learn", Icon: BookOpen },
+  { to: "/flashcards", label: "Flashcards", Icon: Layers },
+  { to: "/games", label: "Games", Icon: Gamepad2 },
   { to: "/tutor", label: "AI Tutor", Icon: Sparkles },
+  { to: "/shop", label: "Mochi Shop", Icon: ShoppingBag },
   { to: "/profile", label: "Profile", Icon: User },
+];
+
+const MOBILE_NAV: NavItem[] = [
+  NAV[0]!,
+  NAV[2]!,
+  NAV[3]!,
+  NAV[5]!,
+  NAV[7]!,
 ];
 
 export function AppShell({
@@ -28,6 +46,9 @@ export function AppShell({
   subtitle?: string;
   children: ReactNode;
 }) {
+  const { coins, xp, equipped } = useStudent();
+  const { level, percent } = levelFromXp(xp);
+
   return (
     <div className="relative min-h-screen bg-background">
       <Decorations className="opacity-40" />
@@ -59,10 +80,11 @@ export function AppShell({
         </nav>
 
         <div className="mt-auto rounded-3xl bg-primary-soft/60 p-4 text-center">
-          <Mochi className="mx-auto h-24 w-24 text-primary" floating />
-          <p className="mt-1 text-xs font-semibold text-primary">
-            &ldquo;You&rsquo;re 42 minutes from today&rsquo;s goal!&rdquo;
-          </p>
+          <Mochi className="mx-auto h-24 w-24 text-primary" items={equipped} floating />
+          <p className="mt-1 text-xs font-bold text-primary">Level {level}</p>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-background/70">
+            <div className="h-full rounded-full gradient-primary transition-[width] duration-700" style={{ width: `${percent}%` }} />
+          </div>
         </div>
       </aside>
 
@@ -73,12 +95,22 @@ export function AppShell({
               <h1 className="font-display text-xl font-bold sm:text-2xl">{title}</h1>
               {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
             </div>
-            <Link to="/" className="lg:hidden">
-              <span className="sr-only">StudySync home</span>
-              <span className="inline-flex rounded-2xl gradient-primary p-2 text-primary-foreground">
-                <Sparkles size={18} aria-hidden />
-              </span>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                to="/shop"
+                className="inline-flex items-center gap-1.5 rounded-2xl bg-warning/70 px-3 py-2 text-xs font-bold text-warning-foreground"
+              >
+                <Coins size={14} aria-hidden />
+                {coins}
+                <span className="sr-only">coins — open Mochi Shop</span>
+              </Link>
+              <Link to="/" className="lg:hidden">
+                <span className="sr-only">StudySync home</span>
+                <span className="inline-flex rounded-2xl gradient-primary p-2 text-primary-foreground">
+                  <Sparkles size={18} aria-hidden />
+                </span>
+              </Link>
+            </div>
           </div>
         </header>
 
@@ -88,7 +120,7 @@ export function AppShell({
       {/* Mobile bottom nav */}
       <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border/60 bg-card/85 backdrop-blur-xl lg:hidden">
         <ul className="mx-auto flex max-w-md items-stretch justify-between px-3 py-2">
-          {NAV.map(({ to, label, Icon }) => (
+          {MOBILE_NAV.map(({ to, label, Icon }) => (
             <li key={to} className="flex-1">
               <Link
                 to={to}

@@ -11,6 +11,8 @@ export type MochiOutfit =
 
 type MochiProps = {
   outfit?: MochiOutfit;
+  /** Shop item ids currently equipped (see src/lib/shop.ts). */
+  items?: string[];
   className?: string;
   /** Slow idle float */
   floating?: boolean;
@@ -20,7 +22,8 @@ type MochiProps = {
  * Mochi — StudySync's original bunny mascot. Headphones + backpack.
  * Pure SVG, themed with design tokens.
  */
-export function Mochi({ outfit = "default", className, floating = false }: MochiProps) {
+export function Mochi({ outfit = "default", items = [], className, floating = false }: MochiProps) {
+  const has = (id: string) => items.includes(id);
   return (
     <svg
       viewBox="0 0 200 220"
@@ -149,6 +152,50 @@ export function Mochi({ outfit = "default", className, floating = false }: Mochi
           <circle cx="140" cy="66" r="5" className="text-warning" fill="currentColor" />
         </g>
       )}
+
+      {/* shop items */}
+      {has("cape_star") && (
+        <g className="text-accent" fill="currentColor" opacity="0.9">
+          <path d="M58 116 q42 34 84 0 q6 44 -42 62 q-48 -18 -42 -62 Z" />
+          <circle cx="86" cy="150" r="3" fill="oklch(1 0 0 / 80%)" />
+          <circle cx="112" cy="162" r="2.4" fill="oklch(1 0 0 / 80%)" />
+        </g>
+      )}
+      {has("scarf_mint") && (
+        <g className="text-success" fill="currentColor">
+          <rect x="60" y="126" width="80" height="18" rx="9" />
+          <rect x="122" y="138" width="16" height="30" rx="8" />
+        </g>
+      )}
+      {has("glasses_round") && (
+        <g className="text-foreground" fill="none" stroke="currentColor" strokeWidth="3.2">
+          <circle cx="84" cy="98" r="12" />
+          <circle cx="116" cy="98" r="12" />
+          <path d="M96 98 h8" />
+        </g>
+      )}
+      {has("boba_cup") && (
+        <g>
+          <path d="M148 142 h24 l-4 32 h-16 Z" fill="oklch(1 0 0 / 70%)" stroke="oklch(0.29 0.005 285 / 25%)" strokeWidth="2" />
+          <rect x="146" y="136" width="28" height="7" rx="3.5" className="text-secondary" fill="currentColor" />
+          <circle cx="155" cy="168" r="2.6" className="text-foreground" fill="currentColor" />
+          <circle cx="163" cy="170" r="2.6" className="text-foreground" fill="currentColor" />
+        </g>
+      )}
+      {has("hat_wizard") && (
+        <g className="text-primary" fill="currentColor">
+          <path d="M100 6 L132 58 H68 Z" />
+          <rect x="58" y="56" width="84" height="10" rx="5" />
+          <circle cx="112" cy="40" r="3" className="text-warning" fill="currentColor" />
+        </g>
+      )}
+      {has("crown_gold") && (
+        <g className="text-warning" fill="currentColor">
+          <path d="M68 56 L68 30 L84 44 L100 24 L116 44 L132 30 L132 56 Z" />
+          <circle cx="100" cy="38" r="3.5" className="text-secondary" fill="currentColor" />
+        </g>
+      )}
+
     </svg>
   );
 }
