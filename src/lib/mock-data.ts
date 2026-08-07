@@ -56,6 +56,21 @@ export const subjects: Subject[] = [
   "Drama",
 ];
 
+export const assignments = [
+  { id: "a1", title: "Complete slope worksheet", subject: "Math" as Subject, dayOffset: 0, priority: "High", due: "Today", done: false },
+  { id: "a2", title: "Read chapter 5 notes", subject: "Science" as Subject, dayOffset: 0, priority: "Medium", due: "Today", done: false },
+  { id: "a3", title: "Write paragraph on Renaissance", subject: "History" as Subject, dayOffset: 1, priority: "Low", due: "Tomorrow", done: false },
+  { id: "a4", title: "Spanish vocabulary quiz prep", subject: "Spanish" as Subject, dayOffset: 2, priority: "Medium", due: "Wed", done: false },
+  { id: "a5", title: "Practice Python loops", subject: "Computer Science" as Subject, dayOffset: 3, priority: "Low", due: "Thu", done: false },
+];
+
+export const todayClasses = [
+  { time: "8:00 AM", subject: "Math" as Subject, room: "Room 201" },
+  { time: "9:15 AM", subject: "Science" as Subject, room: "Room 108" },
+  { time: "10:30 AM", subject: "English Language Arts" as Subject, room: "Room 312" },
+  { time: "12:00 PM", subject: "History" as Subject, room: "Room 205" },
+];
+
 export const upcomingTests = [
   { id: "t1", subject: "Math" as Subject, date: "Thu, in 3 days", topics: ["Slope", "Systems of equations"], difficulty: "Medium", readiness: 64 },
   { id: "t2", subject: "Science" as Subject, date: "Mon, in 7 days", topics: ["Cell organelles", "Osmosis"], difficulty: "Hard", readiness: 38 },
