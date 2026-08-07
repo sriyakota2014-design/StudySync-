@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -21,11 +21,12 @@ import {
   assignments,
   grades,
   seasonalChallenge,
-  student,
+  student as mockStudent,
   subjectTone,
   todayClasses,
   upcomingTests,
 } from "@/lib/mock-data";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -56,6 +57,7 @@ function Card({ title, Icon, children, className = "" }: { title: string; Icon: 
 function Dashboard() {
   const [confetti, setConfetti] = useState(0);
   const [done, setDone] = useState<string[]>(assignments.filter((a) => a.done).map((a) => a.id));
+  const [student, setStudent] = useState(() => mockStudent);
 
   const toggle = (id: string) => {
     setDone((prev) => {
@@ -68,6 +70,24 @@ function Dashboard() {
   const dueToday = assignments.filter((a) => a.dayOffset === 0);
   const upcoming = assignments.filter((a) => a.dayOffset > 0).slice(0, 4);
   const average = Math.round(grades.reduce((s, g) => s + g.percent, 0) / grades.length);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const { data } = await supabase.auth.getUser();
+        const user = data?.user;
+        if (!mounted || !user) return;
+        const name = (user.user_metadata as any)?.full_name || user.email?.split("@")[0] || "Student";
+        setStudent((s) => ({ ...s, name }));
+      } catch {
+        // Ignore and keep mock student data
+      }
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   return (
     <AppShell title={`Good morning, ${student.name}`} subtitle={`${student.gradeLevel} · ${student.curriculum}`}>
